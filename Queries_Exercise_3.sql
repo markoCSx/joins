@@ -34,8 +34,10 @@ where orders.ShipCountry like '%Germany%';
 /* 6. List the order id, order date, ship name, ship address of all orders that ordered
 "Sasquatch Ale */
 select orders.OrderID, orders.OrderDate, orders.ShipName, orders.ShipAddress
-from orders join `order details` on orders.OrderID = `order details`.OrderID join products on `order details`.ProductID = products.ProductID
-where products.ProductName like '%Sasquatch Ale%';
+from orders join `order details` on orders.OrderID = `order details`.OrderID
+where `order details`.ProductID = (select products.ProductID
+                                      from products
+                                      where products.ProductName like '%Sasquatch Ale%');
 
 select *
 from products
